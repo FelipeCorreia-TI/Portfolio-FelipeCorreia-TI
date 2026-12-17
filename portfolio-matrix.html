@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe Correia | Portfólio Matrix</title>
+<meta name="claude:search" content="Portfólio pessoal do desenvolvedor Felipe Correia com tema Matrix, chuva de código verde e transições animadas. Tem seções de apresentação, sobre mim, habilidades, trajetória, catálogo de projetos com busca e filtros, e contato. É responsivo e editável por um bloco de configuração.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#030805;--panel:rgba(7,18,11,.84);--line:rgba(0,255,102,.2);--green:#00ff66;--mid:#36c46f;--text:#d3eadb;--muted:#91b39d;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'IBM Plex Sans',system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.7 var(--sans);overflow-x:hidden}
+h1,h2,h3{font-family:var(--mono);line-height:1.2;color:#effff4}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+::selection{background:var(--green);color:#000}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-2;opacity:.3;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(3,8,5,.55),rgba(3,8,5,.88))}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--green);box-shadow:0 0 10px var(--green);transform-origin:left;transform:scaleX(0);z-index:60}
+#boot{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000;font:500 15px var(--mono);color:var(--green);cursor:pointer;transition:opacity .6s,clip-path .8s var(--ease);clip-path:inset(0)}
+#boot.on{display:grid}
+#boot.off{opacity:0;clip-path:inset(50% 0);pointer-events:none}
+#boot pre{font:inherit;line-height:2;width:min(340px,86vw);white-space:pre-wrap}
+</style>
+<canvas id="rain" aria-hidden="true"></canvas><div class="veil"></div><div id="progress"></div>
+<div id="boot" aria-hidden="true"><pre id="bootText"></pre></div>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+header.solid,header.open{background:rgba(3,8,5,.94);border-color:var(--line);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 16px var(--mono);color:var(--green)}
+.logo i{font-style:normal;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav{display:flex;gap:4px}
+nav a{font:500 13px var(--mono);padding:8px 12px;border:1px solid transparent;border-radius:6px;color:var(--muted);transition:.3s}
+nav a:hover,nav a.active{color:var(--green);border-color:var(--line);background:rgba(0,255,102,.07)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;color:var(--green);font:500 13px var(--mono);padding:10px 12px}
+@media(max-width:920px){#menu{display:block}
+nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:10px 18px 18px;background:rgba(3,8,5,.97);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.35s var(--ease)}
+header.open nav{opacity:1;visibility:visible;transform:none}
+nav a{padding:13px}}
+</style>
+<header><div class="wrap bar">
+<a class="logo" href="#inicio">&gt; <span id="logo">seu_nome</span><i>_</i></a>
+<button id="menu" aria-expanded="false">menu</button>
+<nav><a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#trajetoria">Trajetória</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
+</div></header>
+
+<style>
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px 0 60px}
+.kicker{font:500 14px var(--mono);color:var(--mid)}
+.hero h1{font-size:clamp(2.4rem,8vw,5.6rem);margin:14px 0 10px;text-shadow:0 0 28px rgba(0,255,102,.55);overflow-wrap:anywhere}
+.role{font:500 clamp(1.05rem,2.6vw,1.6rem) var(--mono);color:var(--green);min-height:1.7em}
+.role::after{content:'▋';animation:blink 1s steps(1) infinite}
+.hero p.lead{max-width:600px;margin:20px 0 34px;color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border:1px solid var(--green);border-radius:6px;font:500 14px var(--mono);color:var(--green);background:transparent;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .35s,box-shadow .35s,transform .35s var(--ease)}
+.btn::before{content:'';position:absolute;inset:0;background:var(--green);z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.btn:hover{color:#001b09;box-shadow:0 0 26px rgba(0,255,102,.4);transform:translateY(-2px)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.fill{background:var(--green);color:#001b09}
+.btn.fill::before{background:#baffd4}
+</style>
+<section class="hero" id="inicio"><div class="wrap">
+<p class="kicker reveal">// Seja Bem-vindo visitante...</p>
+<h1 class="reveal" id="nome">Seu Nome</h1>
+<div class="role reveal" id="cargo"></div>
+<p class="lead reveal" id="chamada"></p>
+<div class="actions reveal"><a class="btn fill" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Falar comigo</a></div>
+</div></section>
+
+<style>
+section.block{padding:90px 0}
+.head{margin-bottom:38px}
+.head small{font:500 13px var(--mono);color:var(--mid)}
+.head h2{font-size:clamp(1.6rem,4vw,2.5rem);margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.card:hover{border-color:rgba(0,255,102,.55);box-shadow:0 8px 36px rgba(0,255,102,.12)}
+.reveal{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}}
+.about{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center}
+.photo{aspect-ratio:1;border-radius:14px;border:1px solid var(--green);box-shadow:0 0 40px rgba(0,255,102,.22);background:#06120a center/cover;display:grid;place-items:center;font:700 5rem var(--mono);color:var(--green);position:relative;overflow:hidden}
+.photo::after{content:'';position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(0,255,102,.16),transparent);animation:scan 4s linear infinite}
+@keyframes scan{from{top:-30%}to{top:100%}}
+#bio p+p{margin-top:14px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stats div{flex:1 1 130px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.stats b{display:block;font:700 1.7rem var(--mono);color:var(--green)}
+.stats span{font-size:14px;color:var(--muted)}
+@media(max-width:760px){section.block{padding:66px 0}.about{grid-template-columns:1fr;gap:28px}.photo{width:min(240px,70%);margin:auto}}
+</style>
+<section class="block" id="sobre"><div class="wrap">
+<div class="head reveal"><small>01 // Quem sou</small><h2>Sobre mim</h2></div>
+<div class="about"><div class="photo reveal" id="foto"></div>
+<div class="reveal" style="--d:.15s"><div id="bio"></div><div class="stats" id="stats"></div></div></div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
+.skills .card{padding:22px}
+.skills h3{font-size:1rem;margin-bottom:16px;color:var(--green)}
+.skill{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.skill li{font:500 13px var(--mono);padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:rgba(0,255,102,.06);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease) .4s,transform .6s var(--ease) .4s,border-color .3s,color .3s}
+.in .skill li{opacity:1;transform:none}
+.skill li:hover{border-color:var(--green);color:var(--green)}
+@media (prefers-reduced-motion:reduce){.skill li{opacity:1;transform:none}}
+</style>
+<section class="block" id="habilidades"><div class="wrap">
+<div class="head reveal"><small>02 // Stacks tecnológicas</small><h2>Habilidades</h2></div>
+<div class="skills" id="skills"></div>
+</div></section>
+
+<style>
+.timeline{position:relative;display:grid;gap:18px;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--green),transparent)}
+.step{position:relative;padding:20px 22px}
+.step::before{content:'';position:absolute;left:-27px;top:28px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--green);box-shadow:0 0 12px var(--green)}
+.step small{font:500 12px var(--mono);color:var(--mid)}
+.step h3{font-size:1.05rem;margin:4px 0 6px}
+.step p{color:var(--muted);font-size:15.5px}
+</style>
+<section class="block" id="trajetoria"><div class="wrap">
+<div class="head reveal"><small>03 // Por onde passei</small><h2>Trajetória</h2></div>
+<div class="timeline" id="timeline"></div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{font:500 13px var(--mono);padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;transition:.3s}
+.chip:hover{color:var(--green);border-color:var(--green)}
+.chip.active{background:var(--green);border-color:var(--green);color:#001b09}
+.field{width:100%;background:rgba(2,10,5,.9);border:1px solid var(--line);border-radius:8px;color:var(--text);font:400 16px var(--sans);padding:12px 14px;transition:border-color .3s,box-shadow .3s}
+.field:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,255,102,.14)}
+.field::placeholder{color:#739580}
+#busca{flex:1 1 220px;width:auto}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:20px}
+.proj{padding:0;overflow:hidden;text-align:left;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column}
+.proj:hover{transform:translateY(-6px)}
+.thumb{aspect-ratio:16/9;position:relative;overflow:hidden;background:#04110a;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{font:700 2.6rem var(--mono);color:var(--green);text-shadow:0 0 22px var(--green);transition:transform .6s var(--ease)}
+.thumb:not(:has(img)){background:repeating-linear-gradient(0deg,rgba(0,255,102,.05) 0 1px,transparent 1px 5px),radial-gradient(circle at 50% 120%,#06391b,#030b06 70%)}
+.proj:hover .thumb span{transform:scale(1.18)}
+.proj .body{padding:18px}
+.proj h3{font-size:1.02rem;margin-bottom:6px}
+.proj p{font-size:15px;color:var(--muted);line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font:400 11.5px var(--mono);color:var(--mid);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+.go{align-self:flex-start;margin:auto 18px 18px;padding:10px 16px;font-size:13px}
+.empty{color:var(--muted);font-family:var(--mono);font-size:14px}
+dialog{margin:auto;width:min(680px,100% - 28px);max-height:calc(100dvh - 28px);padding:0;background:#051009;color:var(--text);border:1px solid var(--green);border-radius:14px;box-shadow:0 0 70px rgba(0,255,102,.25);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .35s,transform .45s var(--ease),overlay .35s allow-discrete,display .35s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(24px) scale(.96)}}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+dialog .inner{padding:24px}
+dialog h3{font-size:1.4rem;margin-bottom:10px}
+dialog .actions{margin-top:24px}
+</style>
+<section class="block" id="projetos"><div class="wrap">
+<div class="head reveal"><small>04 // O que construí</small><h2>Catálogo de projetos</h2></div>
+<div class="tools reveal" id="tools"><input class="field" id="busca" type="search" placeholder="buscar projeto ou tecnologia..." aria-label="Buscar projetos"></div>
+<div class="projects" id="projects"></div>
+</div></section>
+<dialog id="modal"><div class="thumb" id="mThumb"></div><div class="inner">
+<h3 id="mTitle"></h3><p id="mDesc"></p><div class="tags" id="mTags"></div>
+<div class="actions" id="mLinks"></div></div></dialog>
+
+<style>
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.links{display:grid;gap:12px;align-content:start}
+.links a{padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.links a:hover{transform:translateX(6px)}
+.links b{font:500 13px var(--mono);color:var(--green)}
+.links span{font-size:14px;color:var(--muted);text-align:right;overflow-wrap:anywhere;min-width:0}
+form.card{padding:22px;display:grid;gap:14px}
+form label{font:500 12px var(--mono);color:var(--mid);display:grid;gap:6px}
+#status{font:400 13px var(--mono);color:var(--muted);min-height:1.4em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font:400 12.5px var(--mono);color:var(--muted)}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="block" id="contato"><div class="wrap">
+<div class="head reveal"><small>05 // Gostou? Fale comigo!</small><h2>Contato</h2></div>
+<div class="contact"><div class="links reveal" id="links"></div>
+<form class="card reveal" style="--d:.15s" id="form">
+<label>Nome<input class="field" id="fNome" required></label>
+<label>Mensagem<textarea class="field" id="fMsg" rows="5" required></textarea></label>
+<button class="btn">Enviar por e-mail</button>
+<p id="status" role="status"></p>
+</form></div>
+</div></section>
+<footer><div class="wrap">© <span id="ano"></span> <span id="rodape"></span> </div></footer>
+
+<script>
+/* =========================================================
+   ✏️  EDITE AQUI: todos os seus dados estão neste bloco.
+   Troque o texto entre aspas, salve e recarregue a página.
+   ========================================================= */
+const CONFIG = {
+  nome: "Felipe Correia",
+  usuario: "FelipeCorreia-TI",         // aparece no topo, estilo terminal
+  cargos: ["Desenvolvedor Full Stack", "Desenvolvedor de Softwares", "Soluções Web, App e Desktop"],
+  chamada: "Desenvolvedor em formação, construindo aplicações web, PWAs e apps para resolver problemas reais.",
+
+  foto: "https://github.com/FelipeCorreia-TI.png",
+  sobre: [
+    "Olá! Sou Felipe Correia, e minha paixão pelo conhecimento e pela tecnologia me conduziu ao universo da programação e do desenvolvimento de software. Estou sempre em busca de novos projetos, oportunidades e desafios, sejam eles conhecidos ou desconhecidos, pois acredito que cada experiência representa uma oportunidade de aprendizado e evolução. Tenho como principais características a resiliência, a proatividade, a dedicação e a curiosidade, qualidades que considero fundamentais para meu crescimento pessoal e profissional. Meu objetivo é evoluir continuamente como desenvolvedor e profissional de tecnologia, aprimorando minhas habilidades, expandindo meus conhecimentos e contribuindo para a criação de soluções tecnológicas capazes de resolver problemas e gerar impactos positivos na sociedade."
+  ],
+  numeros: [
+    { valor: "40", texto: "repositórios no GitHub" },
+    { valor: "9",  texto: "tecnologias na minha stack" },
+    { valor: "TCC", texto: "Projeto A.H.M.A" }
+  ],
+
+  habilidades: [
+    { grupo: "Front-end",           itens: ["HTML5", "CSS3", "JavaScript"] },
+    { grupo: "Back-end e dados",    itens: ["Python", "Node.js", "Delphi", "MySQL"] },
+    { grupo: "Ferramentas e cloud", itens: ["Git", "Azure"] }
+  ],
+
+  trajetoria: [
+    { periodo: "Formação", titulo: "Técnico em Desenvolvimento de Sistemas", texto: "Curso técnico com foco em programação e construção de sistemas." },
+    { periodo: "2026", titulo: "TCC · Projeto A.H.M.A", texto: "Aplicação web para gestão de hortas, desenvolvida com Yago Montouro e Pedro Hiago." },
+    { periodo: "Próximo passo", titulo: "Desenvolvedor Full Stack", texto: "Aprofundar front-end e back-end, construir novos projetos e me conectar com a área." }
+  ],
+
+  // Para adicionar um projeto, copie um bloco { ... }, cole e edite.
+  // Os filtros são criados sozinhos a partir de "categoria".
+  projetos: [
+    { titulo: "Projeto A.H.M.A", categoria: "Web", imagem: "/img/img_ProjetoAHMA.png", icone: "</>",
+      resumo: "TCC: sistema de gestão de hortas com Plantopédia.",
+      descricao: "Automação Horta Mello Ayres: aplicação web para gerenciar hortas, consultar um catálogo de espécies e visualizar leituras de umidade do solo, com autenticação, banco de dados e imagens no Supabase. Desenvolvido com Yago Montouro e Pedro Hiago.",
+      tecnologias: ["HTML5", "CSS3", "JavaScript", "Supabase"], demo: "https://felipecorreia-ti.github.io/Projeto_A.H.M.A/Client", codigo: "https://github.com/FelipeCorreia-TI/Projeto_A.H.M.A" },
+    { titulo: "To Do App Mobile", categoria: "Mobile", imagem: "", icone: "</>",
+      resumo: "App de lista de tarefas com back-end próprio.",
+      descricao: "Trabalho de fim de período: aplicativo mobile de tarefas com front-end em Kotlin, back-end em Python com Flask e banco de dados MySQL.",
+      tecnologias: ["Kotlin", "Python", "Flask", "MySQL"], demo: "", codigo: "https://github.com/FelipeCorreia-TI/To_Do_App_Mobile" },
+    { titulo: "Controle de EPI", categoria: "Web", imagem: "/img/img_ControleRetiradadeEPI.png", icone: "01",
+      resumo: "Registro de retirada de equipamentos de proteção.",
+      descricao: "Site para os funcionários registrarem quais EPIs retiraram do armário da empresa, facilitando o controle. Desenvolvido em parceria com Matheus Cavalcante Sampaio.",
+      tecnologias: ["JavaScript", "Front-end"], demo: "https://matheuscsampaio.github.io/Site-de-Confirma-o-de-EPI/client/", codigo: "https://github.com/FelipeCorreia-TI/Site-de-Confirma-o-de-EPI" },
+    { titulo: "Meu QR Code App", categoria: "Web", imagem: "/img/img_MeuQRCODE.png", icone: "#_",
+      resumo: "PWA para agilizar a validação de registro em leitor.",
+      descricao: "PWA simples que otimiza a validação de um registro em um leitor, usando o QR Code pessoal de cada usuário.",
+      tecnologias: ["PWA", "QR Code"], demo: "https://felipecorreia-ti.github.io/Meu_QRCode_APP/Client", codigo: "https://github.com/FelipeCorreia-TI/Meu_QRCode_APP" },
+    { titulo: "Invencible WebSite", categoria: "Web", imagem: "", icone: "{ }",
+      resumo: "Meu primeiro site.",
+      descricao: "Meu primeiro site, criado para praticar HTML5 semântico e publicado com GitHub Pages.",
+      tecnologias: ["HTML5", "GitHub Pages"], demo: "", codigo: "https://github.com/FelipeCorreia-TI/Invencible-WebSite" },
+    { titulo: "Jornada Linux", categoria: "Estudos", imagem: "", icone: ">_",
+      resumo: "Registro do meu aprendizado em Linux.",
+      descricao: "Repositório que guarda a minha jornada de aprendizado em Linux, com scripts em shell.",
+      tecnologias: ["Linux", "Shell"], demo: "", codigo: "https://github.com/FelipeCorreia-TI/Jornada_Linux" },
+    { titulo: "POO com Python", categoria: "Estudos", imagem: "", icone: "POO",
+      resumo: "Prática de programação orientada a objetos.",
+      descricao: "Exercícios de programação orientada a objetos em Python.",
+      tecnologias: ["Python", "POO"], demo: "", codigo: "https://github.com/FelipeCorreia-TI/POO-Com-Python" }
+  ],
+
+  email: "felipecorreiadasilvajardim@gmail.com",   // coloque seu e-mail aqui e o formulário de contato aparece sozinho
+  redes: [
+    { nome: "Github",   texto: "github.com/FelipeCorreia-TI",        url: "https://github.com/FelipeCorreia-TI" },
+    { nome: "Linkedin", texto: "linkedin.com/in/felipecorreiajardim", url: "https://www.linkedin.com/in/felipecorreiajardim" }
+  ]
+};
+/* ============ Fim da área de edição ============ */
+
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids); return n;
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { get(k){try{return sessionStorage.getItem(k)}catch{return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch{}} };
+
+// Preenchimento a partir do CONFIG
+document.title = CONFIG.nome + ' | Portfólio';
+$('#logo').textContent = CONFIG.usuario;
+$('#nome').textContent = CONFIG.nome;
+$('#rodape').textContent = CONFIG.nome;
+$('#chamada').textContent = CONFIG.chamada;
+$('#ano').textContent = new Date().getFullYear();
+if (CONFIG.foto) { const im = new Image(); im.onload = () => { $('#foto').textContent = ''; $('#foto').style.backgroundImage = `url("${CONFIG.foto}")`; }; im.src = CONFIG.foto; }
+$('#foto').textContent = CONFIG.nome.split(/\s+/).filter(Boolean).slice(0,2).map(p => p[0]).join('').toUpperCase();
+CONFIG.sobre.forEach(t => $('#bio').append(el('p', {textContent: t})));
+CONFIG.numeros.forEach(n => $('#stats').append(el('div', {}, el('b', {textContent: n.valor}), el('span', {textContent: n.texto}))));
+CONFIG.habilidades.forEach((g, i) => {
+  const c = el('div', {className: 'card reveal'}, el('h3', {textContent: '> ' + g.grupo}));
+  c.style.setProperty('--d', i * .12 + 's');
+  c.append(el('ul', {className: 'skill'}, ...g.itens.map(t => el('li', {textContent: t}))));
+  $('#skills').append(c);
+});
+CONFIG.trajetoria.forEach(t => $('#timeline').append(el('div', {className: 'card step reveal'},
+  el('small', {textContent: t.periodo}), el('h3', {textContent: t.titulo}), el('p', {textContent: t.texto}))));
+
+const link = (nome, texto, url) => {
+  const a = el('a', {className: 'card', href: url}, el('b', {textContent: nome}), el('span', {textContent: texto}));
+  if (/^http/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+  return a;
+};
+if (CONFIG.email) $('#links').append(link('e-mail', CONFIG.email, 'mailto:' + CONFIG.email));
+else { $('#form').remove(); $('.contact').style.gridTemplateColumns = 'minmax(0,560px)'; }
+$('#links').append(...CONFIG.redes.map(r => link(r.nome, r.texto, r.url)));
+
+// Catálogo: filtros, busca e modal
+let cat = 'Todos';
+const fillThumb = (box, p) => box.replaceChildren(p.imagem
+  ? el('img', {src: p.imagem, alt: p.titulo, loading: 'lazy'}) : el('span', {textContent: p.icone || '</>'}));
+const tags = p => p.tecnologias.map(t => el('span', {textContent: t}));
+function openProject(p) {
+  fillThumb($('#mThumb'), p);
+  $('#mTitle').textContent = p.titulo;
+  $('#mDesc').textContent = p.descricao;
+  $('#mTags').replaceChildren(...tags(p));
+  const acts = [];
+  const mk = (txt, url, cls) => url && acts.push(el('a', {className: 'btn' + cls, textContent: txt, href: url, target: url === '#' ? '' : '_blank', rel: 'noopener'}));
+  mk('ver online', /^https?:\/\//i.test(p.demo || '') ? p.demo : '', ' fill'); mk('código', p.codigo, '');
+  const x = el('button', {className: 'btn', textContent: 'fechar'});
+  x.onclick = () => $('#modal').close();
+  $('#mLinks').replaceChildren(...acts, x);
+  $('#modal').showModal();
+}
+$('#modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+const cards = CONFIG.projetos.map((p, i) => {
+  const t = el('div', {className: 'thumb'}); fillThumb(t, p);
+  const live = /^https?:\/\//i.test(p.demo || '');
+  const b = el(live ? 'div' : 'button', {className: 'card proj'}, t, el('div', {className: 'body'},
+    el('h3', {textContent: p.titulo}), el('p', {textContent: p.resumo}), el('div', {className: 'tags'}, ...tags(p))));
+  b.style.viewTransitionName = 'proj-' + i;
+  b.onclick = () => openProject(p);
+  if (live) {
+    b.setAttribute('role', 'button'); b.tabIndex = 0;
+    b.onkeydown = e => { if (e.target === b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openProject(p); } };
+    const go = el('a', {className: 'btn fill go', textContent: 'Acessar projeto', href: p.demo, target: '_blank', rel: 'noopener'});
+    go.onclick = e => e.stopPropagation();
+    b.append(go);
+  }
+  return {p, b};
+});
+function draw(animate) {
+  const q = $('#busca').value.trim().toLowerCase();
+  const list = cards.filter(({p}) => (cat === 'Todos' || p.categoria === cat) &&
+    [p.titulo, p.resumo, p.categoria, ...p.tecnologias].join(' ').toLowerCase().includes(q));
+  const run = () => $('#projects').replaceChildren(...(list.length ? list.map(c => c.b)
+    : [el('p', {className: 'empty', textContent: '> nenhum projeto encontrado na Matrix.'})]));
+  if (animate && document.startViewTransition && !calm) document.startViewTransition(run); else run();
+}
+['Todos', ...new Set(CONFIG.projetos.map(p => p.categoria))].forEach(c => {
+  const b = el('button', {className: 'chip' + (c === cat ? ' active' : ''), textContent: c});
+  b.onclick = () => {
+    cat = c;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+    draw(true);
+  };
+  $('#tools').insertBefore(b, $('#busca'));
+});
+$('#busca').addEventListener('input', () => draw(false));
+draw(false);
+$('#projects').classList.add('reveal');
+
+// Formulário: abre o app de e-mail do visitante
+$('#form')?.addEventListener('submit', e => {
+  e.preventDefault();
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Contato de ' + $('#fNome').value)}&body=${encodeURIComponent($('#fMsg').value)}`;
+  $('#status').textContent = '> abrindo seu app de e-mail... se nada abrir, escreva para ' + CONFIG.email;
+});
+
+// Menu, header, progresso
+const header = $('header'), menu = $('#menu');
+const setMenu = o => { header.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'fechar' : 'menu'; };
+menu.onclick = () => setMenu(!header.classList.contains('open'));
+document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+const sections = [...document.querySelectorAll('section[id]')];
+const onScroll = () => {
+  header.classList.toggle('solid', scrollY > 20);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  let cur = sections[0];
+  sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s; });
+  if (max > 0 && scrollY >= max - 4) cur = sections.at(-1);
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + cur.id));
+};
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+// Efeito de decodificação nos títulos
+const GLYPHS = 'アイウエオカキクケコサシスセソタチツテト0123456789<>/{}';
+function decode(node) {
+  if (calm) return;
+  const txt = node.textContent, t0 = performance.now();
+  node.setAttribute('aria-label', txt);
+  const tick = now => {
+    const k = Math.min(1, (now - t0) / 900), n = Math.floor(k * txt.length);
+    node.textContent = txt.slice(0, n) + [...txt.slice(n)].map(c => c === ' ' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
+    if (k < 1) requestAnimationFrame(tick); else node.textContent = txt;
+  };
+  requestAnimationFrame(tick);
+}
+
+// Revelação ao rolar
+function startReveal() {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const h = e.target.matches('h1') ? e.target : e.target.querySelector('h2');
+    if (h) decode(h);
+  }), {rootMargin: '0px 0px -40px'});
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+}
+
+// Digitação dos cargos
+const role = $('#cargo');
+if (calm) role.textContent = CONFIG.cargos[0];
+else {
+  let i = 0, j = 0, del = false;
+  (function type() {
+    const w = CONFIG.cargos[i];
+    j += del ? -1 : 1;
+    role.textContent = w.slice(0, j);
+    let wait = del ? 35 : 70;
+    if (!del && j === w.length) { del = true; wait = 1900; }
+    else if (del && j === 0) { del = false; i = (i + 1) % CONFIG.cargos.length; wait = 400; }
+    setTimeout(type, wait);
+  })();
+}
+
+// Tela de boot (uma vez por sessão; clique para pular)
+const boot = $('#boot');
+if (calm || store.get('booted') || location.hash) startReveal();
+else {
+  boot.classList.add('on');
+  const lines = ['> conectando à Matrix...', '> decodificando perfil...', '> carregando projetos...', '> acesso concedido.'];
+  let n = 0, done = false;
+  const end = () => {
+    if (done) return; done = true; store.set('booted', '1');
+    boot.classList.add('off'); setTimeout(() => { boot.remove(); startReveal(); }, 650);
+  };
+  boot.onclick = end;
+  (function next() {
+    if (done) return;
+    if (n < lines.length) { $('#bootText').textContent += lines[n++] + '\n'; setTimeout(next, 520); }
+    else setTimeout(end, 500);
+  })();
+}
+
+// Chuva de código
+(() => {
+  const cv = $('#rain'), ctx = cv.getContext('2d');
+  let w, h, drops, size, last = 0;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = cv.clientHeight || innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    size = w < 600 ? 14 : 17;
+    drops = Array.from({length: Math.ceil(w / size)}, () => Math.random() * -40);
+    ctx.fillStyle = '#030805'; ctx.fillRect(0, 0, w, h);
+  };
+  const frame = () => {
+    ctx.fillStyle = 'rgba(3,8,5,.09)'; ctx.fillRect(0, 0, w, h);
+    ctx.font = size + 'px monospace';
+    drops.forEach((y, i) => {
+      ctx.fillStyle = Math.random() > .96 ? '#e4ffee' : '#00d957';
+      ctx.fillText(GLYPHS[Math.random() * GLYPHS.length | 0], i * size, y * size);
+      drops[i] = y * size > h && Math.random() > .975 ? 0 : y + 1;
+    });
+  };
+  let lw = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; resize(); if (calm) still(); } });
+  const still = () => { for (let k = 0; k < 70; k++) frame(); };
+  resize();
+  if (calm) return still();
+  const loop = t => { if (t - last > 60) { frame(); last = t; } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
