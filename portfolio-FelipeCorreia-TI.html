@@ -92,7 +92,6 @@ section.block{padding:90px 0}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}}
 .about{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center}
 .photo{aspect-ratio:1;border-radius:14px;border:1px solid var(--green);box-shadow:0 0 40px rgba(0,255,102,.22);background:#06120a center/cover;display:grid;place-items:center;font:700 5rem var(--mono);color:var(--green);position:relative;overflow:hidden}
-.photo::after{content:'';position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(0,255,102,.16),transparent);animation:scan 4s linear infinite}
 @keyframes scan{from{top:-30%}to{top:100%}}
 #bio p+p{margin-top:14px}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -238,7 +237,7 @@ const CONFIG = {
   // Para adicionar um projeto, copie um bloco { ... }, cole e edite.
   // Os filtros são criados sozinhos a partir de "categoria".
   projetos: [
-    { titulo: "Projeto A.H.M.A", categoria: "Web", imagem: "/img/img_ProjetoAHMA.png", icone: "</>",
+    { titulo: "Projeto A.H.M.A", categoria: "Web", imagem: "img/img_ProjetoAHMA.png", icone: "</>",
       resumo: "TCC: sistema de gestão de hortas com Plantopédia.",
       descricao: "Automação Horta Mello Ayres: aplicação web para gerenciar hortas, consultar um catálogo de espécies e visualizar leituras de umidade do solo, com autenticação, banco de dados e imagens no Supabase. Desenvolvido com Yago Montouro e Pedro Hiago.",
       tecnologias: ["HTML5", "CSS3", "JavaScript", "Supabase"], demo: "https://felipecorreia-ti.github.io/Projeto_A.H.M.A/Client", codigo: "https://github.com/FelipeCorreia-TI/Projeto_A.H.M.A" },
@@ -246,18 +245,14 @@ const CONFIG = {
       resumo: "App de lista de tarefas com back-end próprio.",
       descricao: "Trabalho de fim de período: aplicativo mobile de tarefas com front-end em Kotlin, back-end em Python com Flask e banco de dados MySQL.",
       tecnologias: ["Kotlin", "Python", "Flask", "MySQL"], demo: "", codigo: "https://github.com/FelipeCorreia-TI/To_Do_App_Mobile" },
-    { titulo: "Controle de EPI", categoria: "Web", imagem: "/img/img_ControleRetiradadeEPI.png", icone: "01",
+    { titulo: "Controle de EPI", categoria: "Web", imagem: "img/img_ControleRetiradadeEPI.png", icone: "01",
       resumo: "Registro de retirada de equipamentos de proteção.",
       descricao: "Site para os funcionários registrarem quais EPIs retiraram do armário da empresa, facilitando o controle. Desenvolvido em parceria com Matheus Cavalcante Sampaio.",
       tecnologias: ["JavaScript", "Front-end"], demo: "https://matheuscsampaio.github.io/Site-de-Confirma-o-de-EPI/client/", codigo: "https://github.com/FelipeCorreia-TI/Site-de-Confirma-o-de-EPI" },
-    { titulo: "Meu QR Code App", categoria: "Web", imagem: "/img/img_MeuQRCODE.png", icone: "#_",
+    { titulo: "Meu QR Code App", categoria: "Web", imagem: "img/img_MeuQRCODE.png", icone: "#_",
       resumo: "PWA para agilizar a validação de registro em leitor.",
       descricao: "PWA simples que otimiza a validação de um registro em um leitor, usando o QR Code pessoal de cada usuário.",
       tecnologias: ["PWA", "QR Code"], demo: "https://felipecorreia-ti.github.io/Meu_QRCode_APP/Client", codigo: "https://github.com/FelipeCorreia-TI/Meu_QRCode_APP" },
-    { titulo: "Invencible WebSite", categoria: "Web", imagem: "", icone: "{ }",
-      resumo: "Meu primeiro site.",
-      descricao: "Meu primeiro site, criado para praticar HTML5 semântico e publicado com GitHub Pages.",
-      tecnologias: ["HTML5", "GitHub Pages"], demo: "", codigo: "https://github.com/FelipeCorreia-TI/Invencible-WebSite" },
     { titulo: "Jornada Linux", categoria: "Estudos", imagem: "", icone: ">_",
       resumo: "Registro do meu aprendizado em Linux.",
       descricao: "Repositório que guarda a minha jornada de aprendizado em Linux, com scripts em shell.",
