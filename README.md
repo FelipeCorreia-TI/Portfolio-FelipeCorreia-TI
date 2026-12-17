@@ -1,4 +1,4 @@
-# 🟢 Portfólio Matrix | Felipe Correia
+# 🟢⚫ Portfólio Felipe Correia
 
 Portfólio pessoal com temática **Matrix**, desenvolvido para apresentar minha trajetória, minhas habilidades e os projetos que construí. Responsivo, animado e feito apenas com tecnologias web, sem frameworks e sem etapa de build.
 
